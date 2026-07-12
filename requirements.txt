@@ -1,0 +1,7 @@
+numpy==2.4.2
+pandas==2.2.2
+statsmodels==0.14.4
+scipy==1.18.0
+matplotlib==3.9.2
+yfinance==1.5.1
+pytest==8.3.3
