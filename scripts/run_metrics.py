@@ -40,7 +40,7 @@ DEFAULT_PAIRS = [
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run full OOS pair evaluation and write metrics.md.")
     parser.add_argument("--start", default="2014-01-01")
-    parser.add_argument("--end", default=None)
+    parser.add_argument("--end", default="2026-07-11")
     parser.add_argument("--train-fraction", type=float, default=0.6)
     parser.add_argument("--metrics-path", default="metrics.md")
     parser.add_argument("--plot-path", default="artifacts/correct_vs_lookahead.png")

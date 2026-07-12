@@ -44,6 +44,16 @@ def download_yfinance_closes(symbols: list[str], *, start: str, end: str | None 
     closes = _extract_close_prices(raw, symbols)
 
     missing = [symbol for symbol in symbols if symbol not in closes.columns]
+    if missing:
+        retry_raw = yf.download(symbols, start=start, end=end, auto_adjust=True, progress=False, group_by="column", threads=False)
+        retry_closes = _extract_close_prices(retry_raw, symbols)
+        for symbol in missing:
+            if symbol in retry_closes.columns:
+                closes = closes.join(retry_closes[[symbol]], how="outer") if not closes.empty else retry_closes[[symbol]]
+        missing = [symbol for symbol in symbols if symbol not in closes.columns]
+    if len(missing) == len(symbols):
+        raise RuntimeError("yfinance returned no close data for the requested basket; provider may be rate-limited")
+
     for symbol in missing:
         retry_raw = yf.download(symbol, start=start, end=end, auto_adjust=True, progress=False, group_by="column", threads=False)
         retry_close = _extract_close_prices(retry_raw, [symbol])
